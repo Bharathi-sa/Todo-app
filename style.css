@@ -1,0 +1,145 @@
+:root {
+  --bg: linear-gradient(135deg, #eef2ff, #fdf2f8);
+  --card: #ffffffaa;
+  --text: #0f172a;
+  --task: #ffffff;
+  --accent: #818cf8;
+}
+
+body.dark {
+  --bg: linear-gradient(135deg, #020617, #0f172a);
+  --card: #020617cc;
+  --text: #e5e7eb;
+  --task: #020617;
+  --accent: #38bdf8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text);
+}
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 420px;
+  backdrop-filter: blur(14px);
+  background: var(--card);
+  border-radius: 26px;
+  padding: 24px;
+  box-shadow: 0 30px 60px rgba(0,0,0,.15);
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+header span {
+  font-size: 13px;
+  opacity: .6;
+}
+
+header button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Add section */
+.add {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.add input,
+.add button {
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.add input {
+  background: #f1f5f9;
+}
+
+.add button {
+  background: var(--accent);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Tasks */
+ul {
+  list-style: none;
+}
+
+li {
+  background: var(--task);
+  padding: 16px;
+  border-radius: 18px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fade .3s ease;
+}
+
+.task {
+  cursor: pointer;
+}
+
+.task small {
+  display: block;
+  font-size: 12px;
+  opacity: .6;
+}
+
+li.done {
+  opacity: .5;
+  text-decoration: line-through;
+}
+
+.actions span {
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  opacity: .6;
+  margin-top: 20px;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
